@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create New Car</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #007bff; /* Blue */
+            --secondary-color: #6c757d; /* Gray */
+            --sidebar-bg: #343a40; /* Dark gray */
+            --sidebar-color: #adb5bd; /* Light gray text */
+            --sidebar-active-bg: #0056b3; /* Darker blue */
+            --header-bg: #f8f9fa; /* Light background */
+            --header-border: #e9ecef;
+            --main-bg: #f4f7f6; /* Light gray background for content */
+            --text-color: #212529; /* Dark text */
+            --shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--main-bg);
+            display: flex; /* Use flexbox for overall layout */
+            min-height: 100vh; /* Full viewport height */
+            color: var(--text-color);
+        }
+
+        /* Sidebar Styling (Copied for consistency) */
+        .sidebar {
+            width: 250px;
+            background-color: var(--sidebar-bg);
+            color: var(--sidebar-color);
+            padding-top: 20px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow);
+        }
+
+        .sidebar .navbar-brand {
+            color: #ffffff;
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 0 15px;
+        }
+
+        .sidebar-nav .nav-link {
+            color: var(--sidebar-color);
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .sidebar-nav .nav-link:hover,
+        .sidebar-nav .nav-link.active {
+            background-color: var(--sidebar-active-bg);
+            color: #ffffff;
+            border-radius: 5px;
+            margin: 0 10px;
+        }
+
+        .sidebar-nav .nav-link i {
+            margin-right: 15px;
+            font-size: 1.2rem;
+            width: 25px;
+            text-align: center;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Top Header (Navbar) */
+        .header-navbar {
+            background-color: var(--header-bg);
+            border-bottom: 1px solid var(--header-border);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .header-navbar .user-info {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        .header-navbar .user-info span {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .header-navbar .logout-btn {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+        .header-navbar .logout-btn:hover {
+            background-color: var(--sidebar-active-bg);
+        }
+
+        /* Page Specific Content */
+        .page-content {
+            padding: 30px;
+            flex-grow: 1;
+            overflow-y: auto; /* Enable scrolling for content if it overflows */
+        }
+
+        .page-content h1 {
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        .page-content h1 i {
+            margin-right: 15px;
+        }
+
+        .card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            max-width: 800px; /* Wider card for form */
+            margin: 0 auto; /* Center the card */
+        }
+
+        .card-header {
+            background-color: var(--primary-color); /* Primary color for header */
+            color: #ffffff;
+            font-size: 1.3rem;
+            font-weight: 600;
+            padding: 20px 25px;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+            display: flex;
+            align-items: center;
+        }
+        .card-header i {
+            margin-right: 15px;
+            font-size: 1.5rem;
+        }
+
+        .form-group { /* Using mb-3 for Bootstrap 5 spacing */
+            margin-bottom: 20px; /* Consistent spacing */
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--text-color);
+            margin-bottom: 8px;
+            display: block; /* Ensure label is block for correct spacing */
+        }
+
+        .form-control, .form-select, .form-textarea { /* Added form-textarea for consistency */
+            border-radius: 8px;
+            padding: 12px 15px;
+            border: 1px solid #dee2e6;
+            transition: all 0.3s ease;
+        }
+        .form-control:focus, .form-select:focus, .form-textarea:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.25);
+        }
+
+        textarea.form-control {
+            min-height: 80px; /* A bit more height for description */
+            resize: vertical; /* Allow vertical resizing */
+        }
+
+        .card-footer {
+            background-color: #ffffff;
+            border-top: 1px solid var(--header-border);
+            padding: 20px 25px;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            text-align: right;
+        }
+        .card-footer .btn {
+            margin-left: 10px;
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .card-footer .btn-primary {
+            background-color: #28a745; /* Green for Create/Add */
+            border-color: #28a745;
+        }
+        .card-footer .btn-primary:hover {
+            background-color: #218838;
+            border-color: #1e7e34;
+        }
+        .card-footer .btn-secondary {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+        .card-footer .btn-secondary:hover {
+            background-color: #5a6268;
+            border-color: #545b62;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                height: auto;
+                padding-top: 10px;
+                flex-direction: row;
+                justify-content: center;
+                flex-wrap: wrap;
+                padding-bottom: 10px;
+            }
+            .sidebar .navbar-brand {
+                margin-bottom: 10px;
+                width: 100%;
+            }
+            .sidebar-nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .sidebar-nav .nav-item {
+                margin: 5px;
+            }
+            .sidebar-nav .nav-link {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+            .sidebar-nav .nav-link i {
+                margin-right: 8px;
+            }
+            .header-navbar {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 15px;
+            }
+            .header-navbar .user-info {
+                margin-bottom: 10px;
+            }
+            .card-footer {
+                text-align: center;
+            }
+            .card-footer .btn {
+                width: 100%;
+                margin-left: 0;
+                margin-bottom: 10px;
+            }
+            .card-footer .btn:last-child {
+                margin-bottom: 0; /* Remove margin for the last button */
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <a class="navbar-brand" th:href="@{/admin/adminDashboard}">Admin Panel</a>
+    <div class="sidebar-nav flex-grow-1">
+        <ul class="nav flex-column">
+            <li class="nav-item">
+                <a class="nav-link" th:href="@{/admin/adminDashboard}">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" th:href="@{/admin/manageCustomers}">
+                    <i class="fas fa-users"></i> Manage Customers
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link active" aria-current="page" th:href="@{/admin/manageCars}">
+                    <i class="fas fa-car"></i> Manage Cars
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" th:href="@{/admin/manageRentals}">
+                    <i class="fas fa-clipboard-list"></i> Manage Rentals
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" th:href="@{/admin/manageReviews}">
+                    <i class="fas fa-star"></i> Manage Reviews
+                </a>
+            </li>
+        </ul>
+    </div>
+    <div class="p-3 text-center">
+        <a href="/logout" class="btn btn-outline-light logout-btn w-75">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+    </div>
+</div>
+
+<div class="main-content">
+
+    <div class="page-content">
+        <h1><i class="fas fa-plus-circle"></i> Create New Car</h1>
+
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-car-plus"></i> Add New Vehicle Details
+            </div>
+            <div class="card-body">
+                <form th:action="@{/admin/manageCars/create}" th:object="${carForm}" method="post">
+                    <div class="mb-3">
+                        <label for="carName" class="form-label">Car Name</label>
+                        <input type="text" id="carName" th:field="*{carName}" class="form-control" placeholder="e.g., Toyota Camry, Honda Civic" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <input type="text" id="description" th:field="*{description}" class="form-control" placeholder="e.g., The car rides smoothly" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="carModelYear" class="form-label">Model Year</label>
+                        <input type="number" id="carModelYear" th:field="*{carModelYear}" class="form-control" placeholder="e.g., 2023" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="color" class="form-label">Color</label>
+                        <input type="text" id="color" th:field="*{color}" class="form-control" placeholder="e.g., Black, White, Red" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="capacity" class="form-label">Capacity (Seats)</label>
+                        <input type="number" id="capacity" th:field="*{capacity}" class="form-control" placeholder="e.g., 5, 7" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="rentPrice" class="form-label">Daily Rental Rate</label>
+                        <input type="number" step="0.01" id="rentPrice" th:field="*{rentPrice}" class="form-control" placeholder="e.g., 50.00" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="importDate" class="form-label">Imported Date</label>
+                        <input type="date" id="importDate" th:field="*{importDate}" class="form-control" placeholder="e.g., 5, 7" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="status" class="form-label">Status</label>
+                        <select id="status" th:field="*{status}" class="form-select">
+                            <option value="AVAILABLE">Available</option>
+                            <option value="RENTED">Rented</option>
+                            <option value="MAINTENANCE">Maintenance</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="carProducer" class="form-label">Existing Car Producer</label>
+                        <select id="carProducer" th:field="*{carProducerId}" class="form-select">
+                            <option value="" disabled selected>-- Select an Existing Producer --</option>
+                            <option th:each="producer : ${carProducers}" th:value="${producer.producerID}" th:text="${producer.producerName}"></option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="newCarProducer" class="form-label">Or, Enter New Car Producer Name</label>
+                        <input type="text" id="newCarProducer" th:field="*{newCarProducer}" class="form-control" placeholder="e.g., Tesla, Porsche (optional)">
+                    </div>
+
+                    <div id="newCarProducerFields" style="display:none;">
+                        <h6 class="mt-4 mb-3 text-primary"><i class="fas fa-building me-2"></i> New Producer Details</h6>
+                        <div class="mb-3">
+                            <label for="newProducerAddress" class="form-label">Address</label>
+                            <input type="text" id="newProducerAddress" th:field="*{newProducerAddress}" class="form-control" placeholder="e.g., 123 Producer St." required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="newProducerCountry" class="form-label">Country</label>
+                            <input type="text" id="newProducerCountry" th:field="*{newProducerCountry}" class="form-control" placeholder="e.g., USA, Germany" required>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end mt-4">
+                        <button type="submit" class="btn btn-primary me-2">
+                            <i class="fas fa-plus-circle me-2"></i> Create Car
+                        </button>
+                        <a th:href="@{/admin/manageCars}" class="btn btn-secondary">
+                            <i class="fas fa-times-circle me-2"></i> Cancel
+                        </a>
+                    </div>
+                    <div th:if="${#fields.hasErrors('carName')}" class="alert alert-danger">
+                        <p th:each="err : ${#fields.errors('carName')}" th:text="${err}"></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1ehaqHT1e5s9fFhD" crossorigin="anonymous"></script>
+
+<script th:inline="javascript">
+    document.addEventListener('DOMContentLoaded', function() {
+        var newCarProducerInput = document.getElementById('newCarProducer');
+        var carProducerSelect = document.getElementById('carProducer');
+        var newCarProducerFields = document.getElementById('newCarProducerFields');
+
+        // Function to toggle visibility and required attribute
+        function toggleNewProducerFields() {
+            var isNewProducerEmpty = newCarProducerInput.value.trim() === "";
+            var isExistingProducerSelected = carProducerSelect.value.trim() !== "";
+
+            if (!isNewProducerEmpty) {
+                newCarProducerFields.style.display = 'block';
+                newCarProducerFields.querySelectorAll('input').forEach(input => input.setAttribute('required', 'required'));
+                // Khi nhập nhà sản xuất mới, bỏ chọn nhà sản xuất cũ
+                carProducerSelect.value = "";
+                carProducerSelect.removeAttribute('required'); // Không yêu cầu chọn nếu đang nhập mới
+            } else if (isExistingProducerSelected) {
+                newCarProducerFields.style.display = 'none';
+                newCarProducerFields.querySelectorAll('input').forEach(input => input.removeAttribute('required'));
+            } else {
+                // Nếu cả hai đều rỗng, ẩn các trường và không yêu cầu
+                newCarProducerFields.style.display = 'none';
+                newCarProducerFields.querySelectorAll('input').forEach(input => input.removeAttribute('required'));
+                // Yêu cầu chọn một trong hai
+                carProducerSelect.setAttribute('required', 'required');
+            }
+        }
+
+        // Initial check on page load if newCarProducer has a value (e.g. on validation error)
+        // Note: ThymeLeaf might pre-fill the input if carForm.newCarProducer has a value
+        if (newCarProducerInput.value.trim() !== "") {
+            toggleNewProducerFields();
+        }
+
+        // Event listeners
+        newCarProducerInput.addEventListener('input', toggleNewProducerFields);
+        carProducerSelect.addEventListener('change', toggleNewProducerFields);
+
+        // Set initial required state for carProducerSelect (if newCarProducer is empty)
+        if (newCarProducerInput.value.trim() === "") {
+            carProducerSelect.setAttribute('required', 'required');
+        }
+    });
+</script>
+</body>
+</html>

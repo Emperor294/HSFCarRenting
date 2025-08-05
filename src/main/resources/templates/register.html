@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        :root {
+            --primary-color: #6a11cb;
+            --secondary-color: #2575fc;
+            --text-color: #333;
+            --light-text-color: #777;
+            --bg-gradient: linear-gradient(to right, #2575fc, #6a11cb);
+            --card-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            --input-border-radius: 12px;
+            --button-border-radius: 12px;
+        }
+
+        html, body {
+            /* Đảm bảo html và body chiếm toàn bộ chiều cao của viewport */
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            position: relative; /* Quan trọng để .circles có thể fixed đúng */
+        }
+
+        body {
+            background: var(--bg-gradient);
+
+        }
+
+        /* Thêm một lớp wrapper bao bọc toàn bộ nội dung chính */
+        .main-wrapper {
+            /* Đảm bảo main-wrapper chiếm hết không gian có thể và cho phép cuộn */
+            width: 100%;
+            max-width: 550px; /* Có thể điều chỉnh tùy theo kích thước form */
+            min-height: 100vh;
+            margin: 40px auto 40px auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+            -webkit-overflow-scrolling: touch;
+            position: relative;
+            z-index: 1;
+        }
+
+        .circles{
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden; /* Quan trọng: Ngăn các hình tròn tạo thanh cuộn */
+            z-index: 0; /* Đặt dưới nội dung chính */
+        }
+
+        .circles li{
+            position: absolute;
+            display: block;
+            list-style: none;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            animation: animate 25s linear infinite;
+            bottom: -150px;
+        }
+
+        .circles li:nth-child(1){ left: 25%; width: 80px; height: 80px; animation-delay: 0s; }
+        .circles li:nth-child(2){ left: 10%; width: 20px; height: 20px; animation-delay: 2s; animation-duration: 12s; }
+        .circles li:nth-child(3){ left: 70%; width: 20px; height: 20px; animation-delay: 4s; }
+        .circles li:nth-child(4){ left: 40%; width: 60px; height: 60px; animation-delay: 0s; animation-duration: 18s; }
+        .circles li:nth-child(5){ left: 65%; width: 20px; height: 20px; animation-delay: 0s; }
+        .circles li:nth-child(6){ left: 75%; width: 110px; height: 110px; animation-delay: 3s; }
+        .circles li:nth-child(7){ left: 35%; width: 150px; height: 150px; animation-delay: 7s; }
+        .circles li:nth-child(8){ left: 50%; width: 25px; height: 25px; animation-delay: 15s; animation-duration: 45s; }
+        .circles li:nth-child(9){ left: 20%; width: 15px; height: 15px; animation-delay: 2s; animation-duration: 35s; }
+        .circles li:nth-child(10){ left: 85%; width: 150px; height: 150px; animation-delay: 0s; animation-duration: 11s; }
+
+        @keyframes animate {
+            0%{ transform: translateY(0) rotate(0deg); opacity: 1; border-radius: 0; }
+            100%{ transform: translateY(-1000px) rotate(720deg); opacity: 0; border-radius: 50%; }
+        }
+
+        .register-container {
+            background-color: #ffffff;
+            padding: 40px 50px;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            width: 100%; /* Giờ đây, width 100% là của main-wrapper */
+            max-width: 500px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            animation: fadeInScale 0.8s ease-out;
+
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .register-container h2 {
+            margin-bottom: 35px;
+            color: var(--text-color);
+            font-weight: 700;
+            font-size: 2.2rem;
+            position: relative;
+            animation: fadeInUp 0.7s ease-out 0.2s backwards;
+        }
+
+        .register-container h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--primary-color);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--text-color);
+            text-align: left;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+        }
+
+        .form-control {
+            border-radius: var(--input-border-radius);
+            padding: 14px 18px;
+            border: 1px solid #e0e0e0;
+            transition: all 0.4s ease;
+            font-size: 1.05rem;
+        }
+        .form-control:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 0.3rem rgba(37, 117, 252, 0.2);
+            transform: translateY(-2px);
+        }
+        .form-control::placeholder {
+            color: #bbb;
+        }
+
+        .btn-primary {
+            background: var(--bg-gradient);
+            border: none;
+            border-radius: var(--button-border-radius);
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-top: 30px;
+            transition: all 0.4s ease;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        .btn-primary:hover {
+            opacity: 0.95;
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+        }
+        .btn-primary:active {
+            transform: translateY(0px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .alert-danger {
+            color: #dc3545;
+            background-color: #fce8e9;
+            border-color: #f5c2c7;
+            padding: 12px;
+            border-radius: 10px;
+            margin-top: 25px;
+            font-size: 0.98rem;
+            animation: shakeX 0.7s;
+        }
+
+        .login-link {
+            margin-top: 25px;
+            font-size: 1rem;
+            color: var(--light-text-color);
+        }
+        .login-link a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 700;
+            transition: color 0.3s ease;
+        }
+        .login-link a:hover {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<ul class="circles">
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+</ul>
+
+<div class="main-wrapper">
+    <div class="register-container animate__animated animate__fadeInUp">
+        <h2 class="animate__animated animate__fadeInDown">Register Account</h2>
+
+        <!-- Form đăng ký với th:object là RegisterFormDTO -->
+        <form th:action="@{/auth/register}" method="POST" th:object="${registerForm}">
+
+            <!-- Kiểm tra lỗi cho Account Name -->
+            <div class="mb-3 text-start">
+                <label for="accountName" class="form-label">Account Name:</label>
+                <input type="text" class="form-control" id="accountName" th:field="*{account.accountName}" required placeholder="Choose a username">
+                <div th:if="${#fields.hasErrors('account.accountName')}" class="text-danger">
+                    <p th:errors="*{account.accountName}">Account name is invalid</p>
+                </div>
+            </div>
+
+            <!-- Kiểm tra lỗi cho Password -->
+            <div class="mb-4 text-start">
+                <label for="password" class="form-label">Password:</label>
+                <input type="password" class="form-control" id="password" th:field="*{account.password}" required placeholder="Create a strong password">
+                <div th:if="${#fields.hasErrors('account.password')}" class="text-danger">
+                    <p th:errors="*{account.password}">Password is invalid</p>
+                </div>
+            </div>
+
+            <hr class="my-4">
+
+            <!-- Kiểm tra lỗi cho Full Name -->
+            <div class="mb-3 text-start">
+                <label for="customerName" class="form-label">Full Name:</label>
+                <input type="text" class="form-control" id="customerName" th:field="*{customer.customerName}" required placeholder="Enter your full name">
+                <div th:if="${#fields.hasErrors('customer.customerName')}" class="text-danger">
+                    <p th:errors="*{customer.customerName}">Full name is invalid</p>
+                </div>
+            </div>
+
+            <!-- Kiểm tra lỗi cho Mobile Number -->
+            <div class="mb-3 text-start">
+                <label for="mobile" class="form-label">Mobile Number:</label>
+                <input type="text" class="form-control" id="mobile" th:field="*{customer.mobile}" required placeholder="e.g., 0912345678">
+                <div th:if="${#fields.hasErrors('customer.mobile')}" class="text-danger">
+                    <p th:errors="*{customer.mobile}">Phone number is invalid</p>
+                </div>
+            </div>
+
+            <!-- Kiểm tra lỗi cho Email -->
+            <div class="mb-3 text-start">
+                <label for="email" class="form-label">Email Address:</label>
+                <input type="email" class="form-control" id="email" th:field="*{customer.email}" required placeholder="e.g., example@email.com">
+                <div th:if="${#fields.hasErrors('customer.email')}" class="text-danger">
+                    <p th:errors="*{customer.email}">Email is invalid</p>
+                </div>
+            </div>
+
+            <!-- Kiểm tra lỗi cho Identity Card -->
+            <div class="mb-4 text-start">
+                <label for="identityCard" class="form-label">Identity Card (CCCD/CMND):</label>
+                <input type="text" class="form-control" id="identityCard" th:field="*{customer.identityCard}" required placeholder="Enter your ID card number">
+                <div th:if="${#fields.hasErrors('customer.identityCard')}" class="text-danger">
+                    <p th:errors="*{customer.identityCard}">Identity card is invalid</p>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 animate__animated animate__pulse animate__infinite animate__slow">Register</button>
+
+        </form>
+
+        <!-- Hiển thị thông báo lỗi nếu có -->
+        <div th:if="${error}" class="alert alert-danger mt-3 animate__animated animate__headShake" role="alert">
+            <p th:text="${error}"></p>
+        </div>
+
+        <p class="login-link">Already have an account? <a th:href="@{/auth/login}">Login here</a></p>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1ehaqHT1e5s9fFhD" crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Submit Your Review</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-customer-color: #28a745; /* Green for customer focus */
+      --secondary-customer-color: #6c757d; /* Gray */
+      --bg-light: #f8f9fa; /* Light background */
+      --bg-main: #e9ecef; /* Slightly darker background */
+      --text-color: #212529; /* Dark text */
+      --card-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08);
+      --star-color-empty: #ccc; /* Color for unselected stars */
+      --star-color-filled: #ffc107; /* Gold color for filled stars */
+      --success-message-bg: #d4edda;
+      --success-message-color: #155724;
+      --error-message-bg: #f8d7da;
+      --error-message-color: #721c24;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-main);
+      color: var(--text-color);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start; /* Align to top */
+      min-height: 100vh;
+      padding: 30px 15px; /* Add some padding for smaller screens */
+    }
+
+    .container-custom {
+      max-width: 650px; /* Max width for the review form */
+      background-color: #ffffff;
+      border-radius: 12px;
+      box-shadow: var(--card-shadow);
+      padding: 40px;
+      text-align: center; /* Center align content within the container */
+    }
+
+    h1 {
+      color: var(--primary-customer-color);
+      font-weight: 700;
+      margin-bottom: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+    }
+    h1 i {
+      margin-right: 15px;
+      font-size: 1.8rem;
+    }
+
+    .form-label {
+      font-weight: 500;
+      color: var(--text-color);
+      margin-bottom: 8px;
+      display: block; /* Ensure label takes full width */
+      text-align: left; /* Align label text to left */
+    }
+
+    .form-control, .form-select {
+      border-radius: 8px;
+      padding: 10px 15px;
+      border: 1px solid #ced4da;
+      transition: all 0.3s ease;
+      text-align: left; /* Ensure input text is left-aligned */
+    }
+    .form-control:focus, .form-select:focus {
+      border-color: var(--primary-customer-color);
+      box-shadow: 0 0 0 0.25rem rgba(40, 167, 69, 0.25); /* Green shadow for focus */
+    }
+
+    textarea.form-control {
+      min-height: 120px; /* Larger textarea for comments */
+      resize: vertical; /* Allow vertical resizing */
+    }
+
+    /* Rating Stars */
+    .rating-stars {
+      display: flex; /* Use flexbox for star alignment */
+      justify-content: center; /* Center the stars */
+      align-items: center;
+      font-size: 2.2rem; /* Size of stars */
+      color: var(--star-color-empty); /* Default color for stars */
+      cursor: pointer;
+      margin-bottom: 25px; /* Space below stars */
+    }
+    .rating-stars i {
+      margin: 0 5px; /* Space between stars */
+      transition: color 0.2s ease;
+    }
+    .rating-stars i.active,
+    .rating-stars i:hover,
+    .rating-stars i.hover-fill { /* New class for hover effect filling */
+      color: var(--star-color-filled); /* Filled color */
+    }
+
+    /* Hide the default number input for stars */
+    #reviewStar {
+      display: none;
+    }
+
+
+    .btn-submit-review {
+      background-color: var(--primary-customer-color);
+      border-color: var(--primary-customer-color);
+      color: #ffffff;
+      padding: 12px 30px;
+      border-radius: 8px;
+      font-weight: 600;
+      margin-top: 20px;
+      width: 100%;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+    }
+    .btn-submit-review:hover {
+      background-color: #218838;
+      border-color: #1e7e34;
+      color: #ffffff;
+    }
+    .btn-submit-review i {
+      margin-right: 10px;
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 25px;
+      font-size: 1.05rem;
+      color: var(--secondary-customer-color); /* Use secondary color for back link */
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .back-link:hover {
+      color: var(--primary-customer-color);
+      text-decoration: underline;
+    }
+    .back-link i {
+      margin-right: 8px;
+    }
+
+    /* Message Styling (Success/Error) */
+    .alert-custom {
+      border-radius: 8px;
+      padding: 15px 20px;
+      margin-bottom: 25px;
+      text-align: center;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .alert-custom i {
+      margin-right: 10px;
+      font-size: 1.2rem;
+    }
+    .alert-success-custom {
+      background-color: var(--success-message-bg);
+      color: var(--success-message-color);
+      border: 1px solid #c3e6cb;
+    }
+    .alert-danger-custom {
+      background-color: var(--error-message-bg);
+      color: var(--error-message-color);
+      border: 1px solid #f5c6cb;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      body {
+        padding: 20px 10px;
+      }
+      .container-custom {
+        padding: 25px;
+      }
+      h1 {
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+      }
+      h1 i {
+        font-size: 1.5rem;
+      }
+      .rating-stars {
+        font-size: 1.8rem; /* Smaller stars on mobile */
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container-custom">
+  <h1><i class="fas fa-star"></i> Submit Your Review</h1>
+  <!-- Hiển thị thông báo lỗi nếu có -->
+  <div th:if="${param.error}" class="alert alert-danger">
+    <span th:text="${param.error}"></span>
+  </div>
+
+  <form th:action="@{/customer/submitReview}" th:object="${review}" method="post">
+    <div class="mb-4">
+      <label for="rental" class="form-label">Which car rental would you like to review?</label>
+      <select class="form-select" id="rental" th:field="*{car}" required> <option value="" disabled selected>Select a completed rental</option>
+        <option th:each="rental : ${rentals}"
+                th:value="${rental.car.carID}"
+                th:text="${rental.car.carName + ' (Pickup: ' + #dates.format(rental.pickupDate, 'dd-MM-yyyy') + ' - Return: ' + #dates.format(rental.returnDate, 'dd-MM-yyyy') + ')'}">
+        </option>
+      </select>
+
+      <small class="form-text text-muted" th:if="${#lists.isEmpty(rentals)}">
+        You currently have no completed rentals to review.
+      </small>
+    </div>
+
+    <div class="mb-4">
+      <label class="form-label">Your Rating</label>
+      <div class="rating-stars">
+        <i class="fas fa-star" data-rating="1"></i>
+        <i class="fas fa-star" data-rating="2"></i>
+        <i class="fas fa-star" data-rating="3"></i>
+        <i class="fas fa-star" data-rating="4"></i>
+        <i class="fas fa-star" data-rating="5"></i>
+      </div>
+      <input type="hidden" id="reviewStar" th:field="*{reviewStar}" min="1" max="5" required>
+    </div>
+
+    <div class="invalid-feedback">
+      Please provide a rating between 1 and 5.
+    </div>
+
+
+    <div class="mb-4">
+      <label for="comment" class="form-label">Your Comments (Optional)</label>
+      <textarea class="form-control" id="comment" th:field="*{comment}"  rows="4" minlength="10" maxlength="500"
+                placeholder="Share your experience with the car or our service..."></textarea>
+    </div>
+    <div class="invalid-feedback">
+      Comment must be between 10 and 500 characters.
+    </div>
+
+    <button type="submit" class="btn btn-submit-review">
+      <i class="fas fa-paper-plane"></i> Submit Review
+    </button>
+  </form>
+
+  <a th:href="@{/customer/customerDashboard}" class="back-link">
+    <i class="fas fa-arrow-circle-left"></i> Back to Dashboard
+  </a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1ehaqHT1e5s9fFhD" crossorigin="anonymous"></script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const stars = document.querySelectorAll('.rating-stars .fas.fa-star');
+    const reviewStarInput = document.getElementById('reviewStar');
+    let currentRating = reviewStarInput.value ? parseInt(reviewStarInput.value) : 0;
+
+    // Function to update star display
+    function updateStars(rating) {
+      stars.forEach(star => {
+        const starRating = parseInt(star.getAttribute('data-rating'));
+        if (starRating <= rating) {
+          star.classList.add('active');
+        } else {
+          star.classList.remove('active');
+        }
+      });
+    }
+
+    // Initialize stars based on currentRating (if any)
+    updateStars(currentRating);
+
+    stars.forEach(star => {
+      star.addEventListener('click', function() {
+        currentRating = parseInt(this.getAttribute('data-rating'));
+        reviewStarInput.value = currentRating;
+        updateStars(currentRating);
+      });
+
+      star.addEventListener('mouseover', function() {
+        const hoverRating = parseInt(this.getAttribute('data-rating'));
+        stars.forEach(s => {
+          const sRating = parseInt(s.getAttribute('data-rating'));
+          if (sRating <= hoverRating) {
+            s.classList.add('hover-fill');
+          } else {
+            s.classList.remove('hover-fill');
+          }
+        });
+      });
+
+      star.addEventListener('mouseout', function() {
+        stars.forEach(s => s.classList.remove('hover-fill'));
+      });
+    });
+
+    // Set initial required message for hidden input if not selected
+    reviewStarInput.addEventListener('invalid', function(event) {
+      if (this.value === "0") {
+        this.setCustomValidity("Please select a rating (1-5 stars).");
+      } else {
+        this.setCustomValidity(""); // Reset validity if a rating is selected
+      }
+    });
+
+    // Clear custom validity on form submission to prevent double messages
+    document.querySelector('form').addEventListener('submit', function() {
+      reviewStarInput.setCustomValidity("");
+    });
+  });
+</script>
+<script>
+  function validateReviewForm() {
+    const reviewStar = document.getElementById("reviewStar");
+    const comment = document.getElementById("comment");
+
+    if (reviewStar.value < 1 || reviewStar.value > 5) {
+      alert("Rating must be between 1 and 5");
+      return false;
+    }
+
+    if (comment.value.length < 10 || comment.value.length > 500) {
+      alert("Comment must be between 10 and 500 characters");
+      return false;
+    }
+
+    return true;
+  }
+</script>
+</body>
+</html>

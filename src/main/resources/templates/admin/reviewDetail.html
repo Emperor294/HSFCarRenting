@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Chi Tiết Đánh Giá</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-5">
+    <h1 class="mb-4">Chi Tiết Đánh Giá</h1>
+
+    <div class="card" th:if="${review}">
+        <div class="card-header">
+            <h5 class="card-title" th:text="'Đánh giá cho xe: ' + ${review.car.brand} + ' ' + ${review.car.model}">Đánh giá</h5>
+        </div>
+        <div class="card-body">
+            <p><strong>ID Đánh Giá:</strong> <span th:text="${review.reviewID}"></span></p>
+            <p><strong>Người Đánh Giá:</strong> <span th:text="${review.customer.customerName}"></span></p>
+            <p><strong>Xếp Hạng:</strong> <span th:text="${review.rating} + ' / 5'"></span></p>
+            <div>
+                <strong>Bình Luận:</strong>
+                <blockquote class="blockquote mt-2">
+                    <p th:text="${review.comment}"></p>
+                </blockquote>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a th:href="@{/admin/reviews/delete/{id}(id=${review.reviewID})}" class="btn btn-danger">Xóa Đánh Giá</a>
+            <a th:href="@{/admin/manage/reviews}" class="btn btn-secondary">Quay Lại Danh Sách</a>
+        </div>
+    </div>
+
+    <div th:if="${review == null}" class="alert alert-warning" role="alert">
+        Không tìm thấy thông tin đánh giá.
+    </div>
+</div>
+</body>
+</html>
